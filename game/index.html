@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sunrise Loaf — a point-and-click bakery mystery</title>
+<meta name="description" content="Bake the sunrise loaf aboard the Dawnline before the passengers wake. A complete point-and-click adventure with three painted scenes, dialogue choices, inventory puzzles and a mouse who guards the salt.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>The Sunrise Loaf</h1>
+      <p id="scene-title">Bakery Car — the Dawnline</p>
+    </div>
+    <p id="objective" aria-live="polite"></p>
+    <nav id="top-buttons" aria-label="Game panels">
+      <button id="btn-hint" type="button">Hint <kbd>H</kbd></button>
+      <button id="btn-journal" type="button">Journal <kbd>J</kbd></button>
+      <button id="btn-save" type="button">Save <kbd>S</kbd></button>
+      <button id="btn-sound" type="button" aria-pressed="false">Sound on <kbd>M</kbd></button>
+    </nav>
+  </header>
+
+  <section id="scene-wrap">
+    <canvas id="scene" width="960" height="540" aria-label="Painted game scene. Click a brass-marked object to use it."></canvas>
+    <div id="hover-label" hidden></div>
+    <div id="tutorial">
+      Click a <strong>brass-marked</strong> object · pick <strong>Look / Talk / Use / Take</strong> ·
+      select an item, then click where it belongs · <kbd>←</kbd><kbd>→</kbd> walk, <kbd>Enter</kbd> use nearest
+    </div>
+    <div id="ending" hidden>
+      <h2>Breakfast is served</h2>
+      <p id="ending-text"></p>
+      <p id="ending-stats"></p>
+      <button id="btn-again" type="button">Play again</button>
+    </div>
+    <div id="journal-panel" hidden role="dialog" aria-label="Journal">
+      <h2>Pip's journal</h2>
+      <ul id="journal-list"></ul>
+      <div id="journal-actions">
+        <button id="btn-resume" type="button">Resume saved game</button>
+        <button id="btn-restart" type="button">Restart story</button>
+        <button id="btn-close-journal" type="button">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="portrait" aria-hidden="true">B</div>
+    <div id="dialogue-body">
+      <p id="dialogue-who">Bramble</p>
+      <p id="dialogue-text"></p>
+      <div id="choices"></div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div id="verbs" role="group" aria-label="Verbs">
+      <button type="button" data-verb="look">Look <kbd>1</kbd></button>
+      <button type="button" data-verb="talk">Talk <kbd>2</kbd></button>
+      <button type="button" data-verb="use" class="active">Use <kbd>3</kbd></button>
+      <button type="button" data-verb="take">Take <kbd>4</kbd></button>
+    </div>
+    <div id="inventory-wrap">
+      <p id="inventory-label">Inventory — click an item, then click where it belongs</p>
+      <div id="inventory" role="group" aria-label="Inventory"></div>
+    </div>
+    <p id="action-line">Use</p>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
