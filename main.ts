@@ -42,7 +42,6 @@ function copyTree(name: string): number {
 }
 
 mkdirSync(outputDir, { recursive: true });
-chmodSync(outputDir, 0o755);
 const gameFiles = copyTree("game");
 const shotFiles = copyTree("screenshots");
 
